@@ -1,0 +1,9 @@
+device_name,owner_email,owner_name,mdm,os,compliance,last_seen,status
+"MacBook Pro 14"" — MBP-Priya",priya.nair@acme.co,Priya Nair,Jamf Pro,macOS 15,Compliant · Encrypted,8 min ago,Active
+MacBook Air — MBA-Marcus,marcus.webb@acme.co,Marcus Webb,Jamf Pro,macOS 14,Compliant · Encrypted,22 min ago,Active
+Dell Latitude 5540,ivy.zhang@acme.co,Ivy Zhang,Microsoft Intune,Windows 11,Compliant · Encrypted,1 hr ago,Active
+iPhone 15 — Sam (contractor),sam.whitaker@contractor,Sam Whitaker,Kandji,iOS 18,Jailbreak check failed,19 days ago,Active
+ThinkPad X1 Carbon,tom.ellery@contractor,Tom Ellery,JumpCloud,Windows 11,OS out of date,34 days ago,Active
+iPad Air — Warehouse 2,,Shared / Ops,Mosyle,iPadOS 18,Compliant,3 hrs ago,Active
+Surface Laptop 5,grace.liu@acme.co,Grace Liu,Workspace ONE,Windows 11,Compliant · Encrypted,Yesterday,Active
+Galaxy Tab A9 — Kiosk,,Shared / Retail,Hexnode,Android 14,Compliant,2 hrs ago,Active

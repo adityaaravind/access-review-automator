@@ -1,0 +1,40 @@
+email,system,role
+priya.nair@acme.co,Google Workspace,Finance Lead
+marcus.webb@acme.co,GitHub,Org Owner
+marcus.webb@acme.co,Okta,Admin
+sofia.reyes@acme.co,AWS IAM,AdministratorAccess
+sofia.reyes@acme.co,Okta,Admin
+tom.ellery@contractor,GitHub,Outside collaborator
+aisha.khan@acme.co,Google Workspace,Support Lead
+ben.okafor@acme.co,AWS IAM,PowerUserAccess
+ben.okafor@acme.co,Okta,Admin
+lena.fischer@acme.co,GitHub,Maintainer
+diego.alvarez@acme.co,Google Workspace,Super Admin
+diego.alvarez@acme.co,Okta,Admin
+grace.liu@acme.co,AWS IAM,ReadOnlyAccess
+omar.haddad@acme.co,GitHub,Admin — billing
+omar.haddad@acme.co,Okta,Admin
+nina.petrova@acme.co,Google Workspace,HR Admin
+nina.petrova@acme.co,Okta,Admin
+sam.whitaker@contractor,AWS IAM,AdministratorAccess
+sam.whitaker@contractor,Okta,Admin
+katie.doyle@acme.co,GitHub,Developer
+raj.menon@acme.co,Google Workspace,IT Admin
+raj.menon@acme.co,Okta,Admin
+elena.rossi@acme.co,AWS IAM,Developer
+jonas.berg@acme.co,GitHub,Developer
+fatima.noor@acme.co,Google Workspace,User
+chris.novak@acme.co,AWS IAM,SecurityAudit
+hannah.kim@acme.co,GitHub,Org Owner
+hannah.kim@acme.co,Okta,Admin
+victor.chen@acme.co,Google Workspace,User
+maya.singh@acme.co,AWS IAM,Developer
+paul.girard@contractor,GitHub,Outside collaborator
+ivy.zhang@acme.co,Google Workspace,Admin — Groups
+ivy.zhang@acme.co,Okta,Admin
+noah.brooks@acme.co,AWS IAM,AdministratorAccess
+noah.brooks@acme.co,Okta,Admin
+tara.murphy@acme.co,GitHub,Developer
+alexei.volkov@acme.co,Google Workspace,User
+june.park@acme.co,AWS IAM,ReadOnlyAccess
+owen.hart@acme.co,GitHub,Developer

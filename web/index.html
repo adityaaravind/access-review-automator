@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Access Review Automator — SOC 2 · ISO 27001 · HIPAA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1ee; --surface:#ffffff; --surface2:#f4f6f4; --ink:#16201b; --muted:#5b6b62; --line:#dde3dd;
+  --teal:#0e6b5e; --teal-soft:#e0efeb; --red:#b42318; --red-soft:#fdecea; --amber:#9a6700; --amber-soft:#fef3c7;
+  --blue:#175cd3; --blue-soft:#eaf1fe; --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1411; --surface:#1a211d; --surface2:#222a25; --ink:#e8ede9; --muted:#9aaba0; --line:#2e3832; --teal:#3ec6b0; --teal-soft:#173a34; --red:#ff8a80; --red-soft:#3a1e1c; --amber:#fbbf24; --amber-soft:#332a12; --blue:#84adff; --blue-soft:#1c2a4a; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5}
+a{color:var(--teal)}
+button,[role="button"],select,input{font:inherit}
+button{min-height:40px}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 18px 40px}
+.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0;letter-spacing:-.02em;font-weight:700}
+h1 span{color:var(--teal)}
+.sub{color:var(--muted);max-width:640px;margin-top:8px;font-size:15px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--teal-soft);color:var(--teal);font-weight:600;font-size:13px;padding:7px 11px;border-radius:999px;border:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.meta span{font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--surface);border:1px solid var(--line);padding:6px 9px;border-radius:999px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:11px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media(prefers-color-scheme:dark){.btn.primary{color:#06231e}}
+.btn:hover{filter:brightness(.98)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:20px 0}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.kpi b{font-size:30px;line-height:1;display:block;letter-spacing:-.03em}
+.kpi label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.kpi.danger b{color:var(--red)} .kpi.warn b{color:var(--amber)} .kpi.good b{color:var(--teal)}
+.toolbar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar input[type="search"]{flex:1;min-width:210px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);min-height:44px}
+.chip{padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;font-size:14px}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;margin-top:14px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.card h2{font-size:16px;margin:0}
+.cardhead{padding:16px 16px 10px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.tablewrap{overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:10px 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface2)}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.user{display:flex;gap:10px;align-items:center}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:11px;flex:none}
+.name{font-weight:600;line-height:1.2} .email{font-size:11px;color:var(--muted);font-family:"IBM Plex Mono",monospace;word-break:break-all}
+.src{font-size:12px;font-weight:700;padding:4px 7px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);white-space:nowrap}
+.flag{display:inline-flex;font-size:11px;font-weight:700;padding:3px 7px;border-radius:999px;margin:2px 2px 2px 0;white-space:nowrap}
+.flag.red{background:var(--red-soft);color:var(--red)} .flag.amber{background:var(--amber-soft);color:var(--amber)} .flag.blue{background:var(--blue-soft);color:var(--blue)} .flag.ok{background:var(--teal-soft);color:var(--teal)}
+.mfa{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600}
+.decision{display:flex;gap:4px;flex-wrap:wrap}
+.decision button{padding:6px 7px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:12px;font-weight:600;min-height:36px;white-space:nowrap}
+.decision button.sel-keep{background:var(--teal);color:#fff;border-color:var(--teal)}
+.decision button.sel-revoke{background:var(--red);color:#fff;border-color:var(--red)}
+.stack{display:grid;gap:14px}
+.pad{padding:16px}
+.progress{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.progress i{display:block;height:100%;background:var(--teal);width:0%}
+.legend{display:grid;gap:8px;margin-top:12px;font-size:14px}
+.legend div{display:flex;justify-content:space-between}
+.controls-list{display:grid;gap:10px}
+.ctrl{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface2)}
+.ctrl b{font-size:13px} .ctrl p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.bar-row{display:grid;grid-template-columns:110px 1fr 28px;gap:10px;align-items:center;font-size:13px;margin:9px 0}
+.bar{height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:end center;padding:14px;z-index:20}
+.modal.open{display:grid}
+.sheet{background:var(--surface);border-radius:18px;max-width:560px;width:100%;padding:22px;border:1px solid var(--line)}
+.sheet h3{margin:0 0 4px;font-size:22px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;margin:16px 0;font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:500}
+.export{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:20px;margin-top:14px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.export h2{margin:0;color:var(--bg)} .export p{margin:6px 0 0;opacity:.85;max-width:620px;font-size:14px}
+.export .btn{background:var(--bg);color:var(--ink);border-color:transparent}
+.export .btn.primary{background:var(--teal);color:#fff}
+.conns{margin:0 0 20px}
+.conn-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end;margin-bottom:12px}
+.conn-head h2{font-size:22px;margin:0;letter-spacing:-.01em}
+.conn-head p{margin:5px 0 0;color:var(--muted);font-size:14px;max-width:680px}
+.conn-stats{display:flex;gap:8px;flex-wrap:wrap}
+.conn-stats span{font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--surface);border:1px solid var(--line);padding:6px 9px;border-radius:999px}
+.conn-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.conn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.conn-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.conn-grid{grid-template-columns:1fr}}
+.conn{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px}
+.conn-top{display:flex;gap:11px;align-items:center}
+.mono{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;color:#fff}
+.conn-name{font-weight:700;line-height:1.2}
+.conn-cat{font-size:12px;color:var(--muted)}
+.conn p{margin:0;font-size:13px;color:var(--muted);flex:1}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.status.on{background:var(--teal-soft);color:var(--teal)} .status.off{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.status i{width:7px;height:7px;border-radius:50%;background:currentColor;display:block}
+.conn-meta{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.conn-actions{display:flex;gap:7px;flex-wrap:wrap}
+.conn-actions .btn{padding:8px 12px;font-size:13px;min-height:38px}
+.conn.custom{border-style:dashed;background:var(--surface2)}
+.schema{display:flex;flex-wrap:wrap;gap:7px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;margin-top:12px;font-size:13px}
+.schema b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.schema code{font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--surface2);border:1px solid var(--line);padding:4px 8px;border-radius:999px}
+.schema .arr{color:var(--teal);font-weight:700}
+.authopts{display:grid;gap:8px;margin:12px 0}
+.authopt{border:1px solid var(--line);border-radius:11px;padding:11px 13px;cursor:pointer;font-size:14px;background:var(--surface2);text-align:left;width:100%}
+.authopt.sel{border-color:var(--teal);background:var(--teal-soft)}
+.authopt b{display:block} .authopt span{color:var(--muted);font-size:13px}
+.field{margin:10px 0}.field label{font-size:13px;font-weight:600;display:block;margin-bottom:5px}
+.field input,.field select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);min-height:44px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:999px;font-weight:600;font-size:14px;display:none;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{display:block}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.emp-grid{display:grid;grid-template-columns:300px 1fr;gap:14px}
+@media(max-width:900px){.emp-grid{grid-template-columns:1fr}}
+.emp-list{display:grid;gap:6px;max-height:460px;overflow-y:auto;padding-right:4px;align-content:start}
+.emp-btn{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 12px;cursor:pointer;width:100%}
+.emp-btn.active{border-color:var(--teal);background:var(--teal-soft)}
+.emp-btn b{display:block;font-size:14px}.emp-btn span{font-size:12px;color:var(--muted)}
+.ent-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface2)}
+.ent-row+.ent-row{margin-top:8px}
+.pill2{font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.pill2.on{background:var(--teal-soft);color:var(--teal);border-color:transparent}
+.pill2.off{background:var(--surface);color:var(--muted)}
+.btn.small{padding:7px 11px;font-size:13px;min-height:36px;border-radius:9px}
+.btn.danger{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.danger-outline{color:var(--red);border-color:var(--red)}
+.dev-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.dev-table th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:9px 8px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.dev-table td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+@media(max-width:720px){ table thead{display:none} table,tr,td{display:block;width:100%} tr{border-bottom:1px solid var(--line);padding:8px 0} td{border:none;padding:7px 14px} .decision{margin-top:4px} .dev-table thead{display:none} .dev-table,.dev-table tr,.dev-table td{display:block;width:100%} .dev-table td{border:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="pill"><span class="dot"></span> Q4 2026 review · In progress</div>
+      <h1>Access Review<br><span>Automator</span></h1>
+      <p class="sub">One place for a security admin to see — and control — everything an employee can reach: every IdP, cloud, code host, SaaS app and every MDM. Grant or revoke any app in one click, revoke everything on offboarding, and manage Mac, Windows, iOS and Android fleets from a single MDM console.</p>
+      <div class="meta"><span>28 identities</span><span id="metaSystems">3 systems connected</span><span>36 connectors available</span><span>7 MDMs unified</span><span>Review due 15 Dec 2026</span><span>Demo dataset</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="copyBtn">Copy summary</button>
+      <button class="btn" id="csvBtn">↓ Export CSV</button>
+      <button class="btn primary" id="packBtn">↓ Evidence pack (.json)</button>
+    </div>
+  </div>
+
+  <section class="kpis" aria-label="Review summary">
+    <div class="kpi"><label>Total identities</label><b id="kTotal">28</b><p>Across all connected systems</p></div>
+    <div class="kpi danger"><label>Dormant &gt;90d</label><b id="kDormant">—</b><p>No login in 90+ days</p></div>
+    <div class="kpi danger"><label>MFA off</label><b id="kMfa">—</b><p>Highest-risk finding</p></div>
+    <div class="kpi warn"><label>Admins</label><b id="kAdmin">—</b><p>Privileged accounts to justify</p></div>
+    <div class="kpi warn"><label>Orphaned</label><b id="kOrphan">—</b><p>Owner / manager has left</p></div>
+    <div class="kpi good"><label>Reviewed</label><b id="kReviewed">0%</b><p id="kReviewedSub">0 of 28 decided</p></div>
+  </section>
+
+  <section class="conns" aria-label="Connected sources">
+    <div class="conn-head">
+      <div>
+        <h2>Connected sources — every system, one control plane</h2>
+        <p>Companies don't run one stack: Okta for SSO, JumpCloud, Jamf, Kandji and Intune all managing different devices, GitHub for code, three clouds, HR in Workday, tickets in ServiceNow, passwords in 1Password. Connect each one once below — its users, groups and devices land in the single queue, the employee view and the unified MDM console. No more chasing 20 admin consoles.</p>
+      </div>
+      <div class="conn-stats"><span id="connCount">3 connected</span><span id="connAvail">33 available</span><span>Last sync 12 min ago</span></div>
+    </div>
+    <div class="conn-cats" role="group" aria-label="Filter connectors by category">
+      <button class="chip active" data-cat="all">All sources</button>
+      <button class="chip" data-cat="Identity">Identity &amp; SSO</button>
+      <button class="chip" data-cat="Cloud">Cloud &amp; infra</button>
+      <button class="chip" data-cat="Code">Code</button>
+      <button class="chip" data-cat="MDM">MDM &amp; devices</button>
+      <button class="chip" data-cat="SaaS">SaaS apps</button>
+      <button class="chip" data-cat="HR">HR &amp; finance</button>
+      <button class="chip" data-cat="Security">Security tools</button>
+    </div>
+    <div class="conn-grid" id="connGrid"></div>
+    <div class="schema">
+      <b>How it unifies</b>
+      <span>Every connector maps its users onto one schema:</span>
+      <code>email</code><span class="arr">→</span><code>source system</code><span class="arr">→</span><code>role / groups</code><span class="arr">→</span><code>MFA status</code><span class="arr">→</span><code>last active</code><span class="arr">→</span><code>manager</code>
+      <span>— so the same dormant, MFA-off, excess-admin and orphaned flags run identically across all of them.</span>
+    </div>
+  </section>
+
+  <section aria-label="Employee access control" style="margin:0 0 20px">
+    <div class="conn-head">
+      <div><h2 style="font-size:22px;margin:0">Employee access — everything one person has, one-click control</h2><p style="margin:5px 0 0;color:var(--muted);font-size:14px;max-width:720px">All <b>28 identities from the certification queue</b> are listed below — search covers every one of them. Pick any employee and see every system they can reach across all connected sources. The Grant menu covers <b>all 36 connectors</b>: grant a new system or revoke one app in one click — or use <b>Revoke everything</b> for offboarding / a compromised account. In this demo the actions update the view and the audit log below; in production each one calls that system's API (Okta, Google, GitHub, AWS…) to suspend / deprovision for real.</p></div>
+    </div>
+    <div class="card"><div class="pad">
+      <div class="emp-grid">
+        <div><label for="empSearch" style="font-size:13px;font-weight:600">Find employee — all 28 in the queue</label><input id="empSearch" type="search" placeholder="Search all 28 employees…" style="width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);min-height:44px;margin:6px 0 6px"><p id="empCount" style="margin:0 0 8px;font-size:12.5px;color:var(--muted)">28 employees</p><div class="emp-list" id="empList"></div>
+        <div style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px"><label for="grantSelect" style="font-size:13px;font-weight:600">Grant new access — all 36 systems</label><select id="grantSelect" style="width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);min-height:44px;margin:6px 0 8px"></select><button class="btn primary" id="grantBtn" style="width:100%">＋ Grant selected access — one click</button></div>
+        </div>
+        <div><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start"><div><h3 id="empName" style="margin:0;font-size:20px">—</h3><p id="empMeta" style="margin:3px 0 0;color:var(--muted);font-size:13px">—</p></div><button class="btn danger" id="revokeAllBtn">Revoke everything</button></div><p id="empSummary" style="font-size:13.5px;color:var(--muted);margin:10px 0"></p><div id="entList"></div><div style="margin-top:14px"><b style="font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Action log — this session</b><ul id="actionLog" style="margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted);display:grid;gap:4px"><li>No grant / revoke actions yet this session.</li></ul></div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section aria-label="Unified MDM" style="margin:0 0 20px">
+    <div class="conn-head"><div><h2 style="font-size:22px;margin:0">MDM for all the MDMs — one device console</h2><p style="margin:5px 0 0;color:var(--muted);font-size:14px;max-width:740px">Jamf looks after the Macs, Intune the Windows PCs, Kandji some iPads, JumpCloud the rest — so no one sees the whole fleet. This view merges Jamf Pro, Kandji, Microsoft Intune, JumpCloud, Mosyle, Workspace ONE and Hexnode into one list. Filter by MDM, check compliance, and Lock, Wipe or Retire any device in one click, whichever MDM owns it.</p></div><div class="conn-stats"><span id="devCount">8 devices</span><span>7 MDMs merged</span><span id="devRisk">2 need attention</span></div></div>
+    <div class="conn-cats" role="group" aria-label="Filter devices by MDM"><button class="chip active" data-mdm="all">All MDMs</button><button class="chip" data-mdm="Jamf Pro">Jamf Pro</button><button class="chip" data-mdm="Microsoft Intune">Intune</button><button class="chip" data-mdm="Kandji">Kandji</button><button class="chip" data-mdm="JumpCloud">JumpCloud</button><button class="chip" data-mdm="Mosyle">Mosyle</button><button class="chip" data-mdm="Workspace ONE">Workspace ONE</button><button class="chip" data-mdm="Hexnode">Hexnode</button></div>
+    <div class="card"><div class="tablewrap"><table class="dev-table"><thead><tr><th>Device</th><th>Owner</th><th>Managed by</th><th>OS</th><th>Compliance</th><th>Last seen</th><th>Actions</th></tr></thead><tbody id="devBody"></tbody></table><div class="empty" id="devEmpty" hidden>No devices under this MDM in the demo fleet.</div></div></div>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px">Demo actions update status in this tab only. In production Lock / Wipe / Retire are routed to the owning MDM's API — Jamf, Intune Graph, Kandji, JumpCloud — so the admin never has to know which console a device lives in.</p>
+  </section>
+
+  <div class="toolbar" role="search">
+    <input type="search" id="search" placeholder="Search name, email, role…" aria-label="Search users">
+    <button class="chip active" data-filter="all">All</button>
+    <button class="chip" data-filter="dormant">Dormant</button>
+    <button class="chip" data-filter="nomfa">MFA off</button>
+    <button class="chip" data-filter="admin">Admins</button>
+    <button class="chip" data-filter="orphan">Orphaned</button>
+    <button class="chip" data-filter="pending">Needs decision</button>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="cardhead"><h2>Certification queue</h2><span id="countLabel" style="color:var(--muted);font-size:13px"></span></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>User</th><th>System</th><th>Last active</th><th>MFA</th><th>Flags</th><th>Decision</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden>No identities match this filter.</div>
+      </div>
+    </section>
+
+    <aside class="stack">
+      <section class="card"><div class="pad">
+        <h2>Review progress</h2>
+        <p style="color:var(--muted);font-size:14px;margin:8px 0 12px">Decide <b>Keep</b> or <b>Revoke</b> for each person. Progress updates live and is included in the evidence pack.</p>
+        <div class="progress"><i id="progBar"></i></div>
+        <div class="legend"><div><span>Kept</span><b id="legKeep">0</b></div><div><span>Revocation requested</span><b id="legRevoke">0</b></div><div><span>Still pending</span><b id="legPending">28</b></div></div>
+      </div></section>
+
+      <section class="card"><div class="pad">
+        <h2>Findings by system</h2>
+        <div id="sysBars"></div>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px">GitHub carries the most dormant seats — mostly former contractors who kept org membership after their engagement ended.</p>
+      </div></section>
+
+      <section class="card"><div class="pad">
+        <h2>Mapped to controls</h2>
+        <div class="controls-list" style="margin-top:12px">
+          <div class="ctrl"><b>SOC 2 · CC6.1 &amp; CC6.6</b><p>Logical access is restricted to authorised users. This review is the periodic recertification evidence.</p></div>
+          <div class="ctrl"><b>ISO 27001 · A.5.15 / A.8.2</b><p>Access rights are reviewed regularly and privileged access is restricted and justified.</p></div>
+          <div class="ctrl"><b>HIPAA · §164.312(a) &amp; (d)</b><p>Unique user identification and person/entity authentication — MFA gaps are listed per user.</p></div>
+        </div>
+      </div></section>
+
+      <section class="card"><div class="pad">
+        <h2>How the flags work</h2>
+        <ul style="margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--muted);display:grid;gap:6px">
+          <li><b style="color:var(--ink)">Dormant:</b> no sign-in for 90+ days</li>
+          <li><b style="color:var(--ink)">MFA off:</b> no second factor enrolled</li>
+          <li><b style="color:var(--ink)">Excess admin:</b> admin role with low recent activity</li>
+          <li><b style="color:var(--ink)">Orphaned:</b> manager/owner no longer at the company</li>
+        </ul>
+      </div></section>
+    </aside>
+  </div>
+
+  <section class="export">
+    <div><h2>Auditor-ready evidence pack</h2><p>Includes every identity, its flags, your Keep / Revoke decisions, timestamps, and the control mapping above — the exact artefact a SOC 2 auditor asks for in a CC6.1 sample.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="csvBtn2">CSV register</button><button class="btn primary" id="packBtn2">Download pack</button></div>
+  </section>
+
+  <p style="color:var(--muted);font-size:13px;margin-top:16px">Demo dataset of fictional staff and devices. All connectors, grant / revoke and MDM Lock / Wipe / Retire actions above are interactive mock-ups in this tab — nothing is sent anywhere and no real account or device is changed. In production, sync uses each provider's API (Okta, Microsoft Graph, GitHub, Jamf, Intune, Kandji…) and grant / revoke / device actions call that same provider's write API under an admin-approved scope, with every action written to the evidence pack. Built by Aditya Medepalli.</p>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="modal" id="connModal" role="dialog" aria-modal="true"><div class="sheet" id="connSheet"></div></div>
+<div class="toast" id="toast">Done</div>
+
+<script>
+var USERS=[
+{n:"Priya Nair",e:"priya.nair@acme.co",s:"Google Workspace",r:"Finance Lead",d:2,mfa:true,admin:false,orphan:false},
+{n:"Marcus Webb",e:"marcus.webb@acme.co",s:"GitHub",r:"Org Owner",d:1,mfa:true,admin:true,orphan:false},
+{n:"Sofia Reyes",e:"sofia.reyes@acme.co",s:"AWS IAM",r:"AdministratorAccess",d:4,mfa:true,admin:true,orphan:false},
+{n:"Tom Ellery",e:"tom.ellery@contractor",s:"GitHub",r:"Outside collaborator",d:147,mfa:false,admin:false,orphan:true},
+{n:"Aisha Khan",e:"aisha.khan@acme.co",s:"Google Workspace",r:"Support Lead",d:6,mfa:true,admin:false,orphan:false},
+{n:"Ben Okafor",e:"ben.okafor@acme.co",s:"AWS IAM",r:"PowerUserAccess",d:112,mfa:false,admin:true,orphan:false},
+{n:"Lena Fischer",e:"lena.fischer@acme.co",s:"GitHub",r:"Maintainer",d:9,mfa:true,admin:false,orphan:false},
+{n:"Diego Alvarez",e:"diego.alvarez@acme.co",s:"Google Workspace",r:"Super Admin",d:31,mfa:true,admin:true,orphan:false},
+{n:"Grace Liu",e:"grace.liu@acme.co",s:"AWS IAM",r:"ReadOnlyAccess",d:203,mfa:true,admin:false,orphan:false},
+{n:"Omar Haddad",e:"omar.haddad@acme.co",s:"GitHub",r:"Admin — billing",d:98,mfa:false,admin:true,orphan:false},
+{n:"Nina Petrova",e:"nina.petrova@acme.co",s:"Google Workspace",r:"HR Admin",d:12,mfa:true,admin:true,orphan:false},
+{n:"Sam Whitaker",e:"sam.whitaker@contractor",s:"AWS IAM",r:"AdministratorAccess",d:176,mfa:false,admin:true,orphan:true},
+{n:"Katie Doyle",e:"katie.doyle@acme.co",s:"GitHub",r:"Developer",d:3,mfa:true,admin:false,orphan:false},
+{n:"Raj Menon",e:"raj.menon@acme.co",s:"Google Workspace",r:"IT Admin",d:5,mfa:true,admin:true,orphan:false},
+{n:"Elena Rossi",e:"elena.rossi@acme.co",s:"AWS IAM",r:"Developer",d:44,mfa:true,admin:false,orphan:false},
+{n:"Jonas Berg",e:"jonas.berg@acme.co",s:"GitHub",r:"Developer",d:121,mfa:true,admin:false,orphan:false},
+{n:"Fatima Noor",e:"fatima.noor@acme.co",s:"Google Workspace",r:"User",d:260,mfa:false,admin:false,orphan:true},
+{n:"Chris Novak",e:"chris.novak@acme.co",s:"AWS IAM",r:"SecurityAudit",d:18,mfa:true,admin:false,orphan:false},
+{n:"Hannah Kim",e:"hannah.kim@acme.co",s:"GitHub",r:"Org Owner",d:7,mfa:true,admin:true,orphan:false},
+{n:"Victor Chen",e:"victor.chen@acme.co",s:"Google Workspace",r:"User",d:95,mfa:true,admin:false,orphan:false},
+{n:"Maya Singh",e:"maya.singh@acme.co",s:"AWS IAM",r:"Developer",d:14,mfa:true,admin:false,orphan:false},
+{n:"Paul Girard",e:"paul.girard@contractor",s:"GitHub",r:"Outside collaborator",d:189,mfa:false,admin:false,orphan:true},
+{n:"Ivy Zhang",e:"ivy.zhang@acme.co",s:"Google Workspace",r:"Admin — Groups",d:22,mfa:false,admin:true,orphan:false},
+{n:"Noah Brooks",e:"noah.brooks@acme.co",s:"AWS IAM",r:"AdministratorAccess",d:67,mfa:true,admin:true,orphan:false},
+{n:"Tara Murphy",e:"tara.murphy@acme.co",s:"GitHub",r:"Developer",d:11,mfa:true,admin:false,orphan:false},
+{n:"Alexei Volkov",e:"alexei.volkov@acme.co",s:"Google Workspace",r:"User",d:134,mfa:true,admin:false,orphan:true},
+{n:"June Park",e:"june.park@acme.co",s:"AWS IAM",r:"ReadOnlyAccess",d:8,mfa:true,admin:false,orphan:false},
+{n:"Owen Hart",e:"owen.hart@acme.co",s:"GitHub",r:"Developer",d:52,mfa:false,admin:false,orphan:false}
+];
+var decisions={}; var filter="all"; var query="";
+function flags(u){var f=[]; if(u.d>=90)f.push(["Dormant "+u.d+"d","red"]); if(!u.mfa)f.push(["MFA off","red"]); if(u.admin&&u.d>=60)f.push(["Excess admin","amber"]); else if(u.admin)f.push(["Admin","amber"]); if(u.orphan)f.push(["Orphaned","blue"]); if(!f.length)f.push(["Clean","ok"]); return f;}
+function initials(n){return n.split(" ").map(function(x){return x[0]}).join("")}
+function matches(u){ var f=flags(u); var has=function(t){return f.some(function(x){return x[0].toLowerCase().indexOf(t)>-1})};
+ if(filter==="dormant"&&!(u.d>=90))return false; if(filter==="nomfa"&&u.mfa)return false; if(filter==="admin"&&!u.admin)return false; if(filter==="orphan"&&!u.orphan)return false; if(filter==="pending"&&decisions[u.e])return false;
+ if(query){var q=query.toLowerCase(); if((u.n+" "+u.e+" "+u.r+" "+u.s).toLowerCase().indexOf(q)===-1)return false;} return true;}
+function render(){
+ var tb=document.getElementById("tbody"); tb.innerHTML=""; var shown=0;
+ USERS.forEach(function(u,i){ if(!matches(u))return; shown++;
+  var tr=document.createElement("tr");
+  var fh=flags(u).map(function(f){return '<span class="flag '+f[1]+'">'+f[0]+'</span>'}).join("");
+  var dec=decisions[u.e]||"";
+  var shortSys=u.s==="Google Workspace"?"Workspace":u.s;
+  tr.innerHTML='<td><div class="user"><span class="avatar">'+initials(u.n)+'</span><span><span class="name">'+u.n+'</span><br><span class="email">'+u.e+'</span><br><span style="font-size:12px;color:var(--muted)">'+u.r+'</span></span></div></td><td><span class="src" title="'+u.s+'">'+shortSys+'</span></td><td style="white-space:nowrap;font-family:\'IBM Plex Mono\',monospace;font-size:13px">'+(u.d===1?"Yesterday":u.d+" days ago")+'</td><td><span class="mfa" style="color:'+(u.mfa?"var(--teal)":"var(--red)")+'">'+(u.mfa?"On ✓":"OFF ✕")+'</span></td><td>'+fh+'</td><td><div class="decision"><button data-act="keep" data-i="'+i+'" class="'+(dec==="Keep"?"sel-keep":"")+'">Keep</button><button data-act="revoke" data-i="'+i+'" class="'+(dec==="Revoke"?"sel-revoke":"")+'">Revoke</button><button data-act="view" data-i="'+i+'">View</button></div></td>';
+  tb.appendChild(tr);});
+ document.getElementById("empty").hidden=shown>0;
+ document.getElementById("countLabel").textContent=shown+" of "+USERS.length+" identities";
+ // KPIs
+ document.getElementById("kDormant").textContent=USERS.filter(function(u){return u.d>=90}).length;
+ document.getElementById("kMfa").textContent=USERS.filter(function(u){return !u.mfa}).length;
+ document.getElementById("kAdmin").textContent=USERS.filter(function(u){return u.admin}).length;
+ document.getElementById("kOrphan").textContent=USERS.filter(function(u){return u.orphan}).length;
+ var done=Object.keys(decisions).length, keep=Object.values(decisions).filter(function(v){return v==="Keep"}).length, rev=done-keep;
+ var pct=Math.round(done/USERS.length*100);
+ document.getElementById("kReviewed").textContent=pct+"%"; document.getElementById("kReviewedSub").textContent=done+" of "+USERS.length+" decided";
+ document.getElementById("progBar").style.width=pct+"%";
+ document.getElementById("legKeep").textContent=keep; document.getElementById("legRevoke").textContent=rev; document.getElementById("legPending").textContent=USERS.length-done;
+ // system bars
+ var systems=["GitHub","AWS IAM","Google Workspace"]; var html="";
+ systems.forEach(function(s){var tot=USERS.filter(function(u){return u.s===s}).length; var bad=USERS.filter(function(u){return u.s===s&&(u.d>=90||!u.mfa||u.orphan)}).length; html+='<div class="bar-row"><span>'+s+'</span><span class="bar"><i style="width:'+Math.round(bad/tot*100)+'%"></i></span><b>'+bad+'</b></div>';});
+ document.getElementById("sysBars").innerHTML=html;
+ document.querySelectorAll(".decision button").forEach(function(b){b.addEventListener("click",function(){var u=USERS[+b.dataset.i]; if(b.dataset.act==="view"){openSheet(u);} else {decisions[u.e]=b.dataset.act==="keep"?"Keep":"Revoke"; toast(decisions[u.e]==="Keep"?"Kept — "+u.n:"Revocation requested — "+u.n); render();}})});
+}
+function openSheet(u){var f=flags(u).map(function(x){return x[0]}).join(", "); document.getElementById("sheet").innerHTML='<h3>'+u.n+'</h3><p style="color:var(--muted);margin:0">'+u.e+' · '+u.r+'</p><dl class="kv"><dt>System</dt><dd>'+u.s+'</dd><dt>Last active</dt><dd>'+u.d+' days ago</dd><dt>MFA</dt><dd>'+(u.mfa?"Enrolled":"Not enrolled")+'</dd><dt>Privileged</dt><dd>'+(u.admin?"Yes — admin role":"No")+'</dd><dt>Flags</dt><dd>'+f+'</dd><dt>Decision</dt><dd>'+(decisions[u.e]||"Pending")+'</dd></dl><p style="font-size:14px;color:var(--muted)">Recommendation: '+(u.orphan||u.d>=90&&!u.mfa?"Revoke and confirm with the system owner before the next audit sample.":u.d>=90?"Confirm with manager whether this access is still needed.":"Keep — no action required this cycle.")+'</p><button class="btn primary" onclick="document.getElementById(\'modal\').classList.remove(\'open\')">Close</button>'; document.getElementById("modal").classList.add("open");}
+document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
+document.querySelectorAll(".chip[data-filter]").forEach(function(c){c.addEventListener("click",function(){document.querySelectorAll(".chip[data-filter]").forEach(function(x){x.classList.remove("active")}); c.classList.add("active"); filter=c.dataset.filter; render();})});
+document.getElementById("search").addEventListener("input",function(e){query=e.target.value; render();});
+function toast(m){var t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); setTimeout(function(){t.classList.remove("show")},2400);}
+function download(name,content,type){var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([content],{type:type})); a.download=name; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},2000);}
+function doCSV(){var rows=[["name","email","system","role","last_active_days","mfa","flags","decision"]]; USERS.forEach(function(u){rows.push([u.n,u.e,u.s,u.r,u.d,u.mfa?"on":"off",flags(u).map(function(f){return f[0]}).join("; " ),decisions[u.e]||"Pending"])}); download("access-review-q4-2026.csv",rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n"),"text/csv"); toast("CSV register downloaded");}
+function doPack(){var pack={review:"Q4 2026 Access Review",generated:new Date().toISOString(),controls:{"SOC 2":["CC6.1","CC6.6"],"ISO 27001":["A.5.15","A.8.2"],"HIPAA":["164.312(a)","164.312(d)"]},summary:{total:USERS.length,dormant:USERS.filter(function(u){return u.d>=90}).length,mfaOff:USERS.filter(function(u){return !u.mfa}).length,admins:USERS.filter(function(u){return u.admin}).length,orphaned:USERS.filter(function(u){return u.orphan}).length},identities:USERS.map(function(u){return {name:u.n,email:u.e,system:u.s,role:u.r,lastActiveDays:u.d,mfa:u.mfa,flags:flags(u).map(function(f){return f[0]}),decision:decisions[u.e]||"Pending"}})}; download("evidence-pack-q4-2026.json",JSON.stringify(pack,null,2),"application/json"); toast("Evidence pack downloaded");}
+document.getElementById("csvBtn").addEventListener("click",doCSV); document.getElementById("csvBtn2").addEventListener("click",doCSV);
+document.getElementById("packBtn").addEventListener("click",doPack); document.getElementById("packBtn2").addEventListener("click",doPack);
+document.getElementById("copyBtn").addEventListener("click",function(){var txt="Q4 2026 Access Review — "+USERS.length+" identities, "+USERS.filter(function(u){return u.d>=90}).length+" dormant, "+USERS.filter(function(u){return !u.mfa}).length+" MFA off, "+USERS.filter(function(u){return u.admin}).length+" admins, "+USERS.filter(function(u){return u.orphan}).length+" orphaned. Mapped to SOC 2 CC6.1, ISO 27001 A.5.15, HIPAA 164.312."; if(navigator.clipboard)navigator.clipboard.writeText(txt); toast("Summary copied");});
+/* ---------- Integrations ---------- */
+var CONNECTORS=[
+{n:"GitHub",cat:"Code",mono:"GH",col:"#24292f",desc:"Org members, outside collaborators, owners and billing admins.",auth:"OAuth app",on:true,ids:10,sync:"12 min ago",sample:64},
+{n:"AWS IAM",cat:"Cloud",mono:"AWS",col:"#b45309",desc:"IAM users, policies like AdministratorAccess, console and key activity.",auth:"Cross-account role",on:true,ids:9,sync:"12 min ago",sample:41},
+{n:"Google Workspace",cat:"Identity",mono:"GW",col:"#175cd3",desc:"Users, super admins, group admins and 2-step verification status.",auth:"OAuth · domain-wide delegation",on:true,ids:9,sync:"12 min ago",sample:58},
+{n:"Okta",cat:"Identity",mono:"Ok",col:"#0e6b5e",desc:"SSO source of truth — every app assignment, factor enrolment and deprovisioned user. One-click suspend / deprovision from the employee view.",auth:"OAuth 2.0 / API token",on:false,sample:86},
+{n:"Microsoft Entra ID",cat:"Identity",mono:"En",col:"#175cd3",desc:"Entra / Azure AD users, directory roles, Conditional Access and MFA registration via Microsoft Graph. Covers Microsoft 365 too.",auth:"OAuth 2.0 · Graph API",on:false,sample:74},
+{n:"Auth0",cat:"Identity",mono:"A0",col:"#c2410c",desc:"Customer and workforce Auth0 tenants — users, connections, roles and blocked accounts.",auth:"Management API token",on:false,sample:31},
+{n:"Ping Identity",cat:"Identity",mono:"Pi",col:"#7c2d12",desc:"PingFederate / PingOne users, groups and federation partners.",auth:"OAuth 2.0 / API token",on:false,sample:28},
+{n:"OneLogin",cat:"Identity",mono:"1L",col:"#b42318",desc:"Users, roles and app assignments from OneLogin directories.",auth:"OAuth 2.0 / API token",on:false,sample:47},
+{n:"Duo Security",cat:"Security",mono:"Du",col:"#0e6b5e",desc:"MFA enrolment, bypass codes and phones — who is actually protected, not just who has an account.",auth:"Admin API key",on:false,sample:69},
+{n:"Microsoft Azure",cat:"Cloud",mono:"Az",col:"#0369a1",desc:"Azure RBAC assignments per subscription — Owner and Contributor are the flags that matter.",auth:"Service principal · Graph",on:false,sample:39},
+{n:"Google Cloud (GCP)",cat:"Cloud",mono:"GCP",col:"#175cd3",desc:"IAM policy bindings per project — who holds Owner, Editor or custom roles.",auth:"Service account key",on:false,sample:45},
+{n:"Cloudflare",cat:"Cloud",mono:"Cf",col:"#b45309",desc:"Account members, API tokens and Zero Trust / Access policies.",auth:"API token",on:false,sample:22},
+{n:"Datadog",cat:"Cloud",mono:"Dd",col:"#4c1d95",desc:"Users, roles and API / app keys — observability admins can see production data.",auth:"API + app keys",on:false,sample:24},
+{n:"GitLab",cat:"Code",mono:"GL",col:"#c2410c",desc:"Group members, owners and deploy-key owners across self-managed or SaaS GitLab.",auth:"OAuth / personal access token",on:false,sample:33},
+{n:"Bitbucket",cat:"Code",mono:"Bb",col:"#1d4ed8",desc:"Workspace members, user groups and repository admins in Bitbucket Cloud.",auth:"OAuth / app password",on:false,sample:19},
+{n:"JumpCloud",cat:"MDM",mono:"JC",col:"#6d28d9",desc:"Directory + device management in one: users, device bindings and who still has access on a departed employee's laptop. Feeds the unified MDM console.",auth:"API key",on:false,sample:52},
+{n:"Jamf Pro",cat:"MDM",mono:"Jf",col:"#334155",desc:"Apple device fleet — managed users, local accounts and FileVault / admin rights per Mac. Feeds the unified MDM console.",auth:"API token",on:false,sample:38},
+{n:"Kandji",cat:"MDM",mono:"Ka",col:"#0f766e",desc:"Apple MDM users and device assignments, matched back to identity records. Feeds the unified MDM console.",auth:"API token",on:false,sample:29},
+{n:"Microsoft Intune",cat:"MDM",mono:"In",col:"#0369a1",desc:"Windows, iOS and Android devices via Endpoint Manager — compliance, encryption and assigned user. Feeds the unified MDM console.",auth:"Graph API · OAuth",on:false,sample:44},
+{n:"Mosyle",cat:"MDM",mono:"Mo",col:"#475569",desc:"Apple MDM for schools and SMBs — devices, users and app assignments. Feeds the unified MDM console.",auth:"API token",on:false,sample:21},
+{n:"Workspace ONE",cat:"MDM",mono:"W1",col:"#7c3aed",desc:"VMware Workspace ONE (Omnissa) — cross-platform fleet, compliance and profiles. Feeds the unified MDM console.",auth:"REST API token",on:false,sample:26},
+{n:"Hexnode UEM",cat:"MDM",mono:"Hx",col:"#9a3412",desc:"Hexnode devices across Apple, Android and Windows in one inventory. Feeds the unified MDM console.",auth:"API key",on:false,sample:17},
+{n:"Slack",cat:"SaaS",mono:"Sl",col:"#611f69",desc:"Workspace members, owners/admins and deactivated accounts that never got cleaned up.",auth:"OAuth 2.0",on:false,sample:61},
+{n:"Salesforce",cat:"SaaS",mono:"SF",col:"#0369a1",desc:"Profiles and permission sets — System Administrator is the flag that matters.",auth:"Connected app (OAuth)",on:false,sample:27},
+{n:"Atlassian",cat:"SaaS",mono:"At",col:"#1d4ed8",desc:"Jira and Confluence site admins and product access across an Atlassian org.",auth:"API token",on:false,sample:36},
+{n:"Zoom",cat:"SaaS",mono:"Zm",col:"#175cd3",desc:"Users, admins and licensed seats — plus who can record and share externally.",auth:"Server-to-server OAuth",on:false,sample:55},
+{n:"Notion",cat:"SaaS",mono:"No",col:"#24292f",desc:"Workspace members, guests and workspace owners — guests are the usual blind spot.",auth:"Integration token",on:false,sample:42},
+{n:"Dropbox / Box",cat:"SaaS",mono:"Db",col:"#175cd3",desc:"Team members, admins and externally shared folders from Dropbox Business and Box.",auth:"OAuth 2.0",on:false,sample:25},
+{n:"HubSpot",cat:"SaaS",mono:"Hs",col:"#c2410c",desc:"Users, super admins and portal access — CRM admins can export the whole customer list.",auth:"Private app token",on:false,sample:20},
+{n:"Zendesk",cat:"SaaS",mono:"Zd",col:"#334155",desc:"Agents, admins and end-users with ticket access to customer data.",auth:"API token",on:false,sample:23},
+{n:"ServiceNow",cat:"SaaS",mono:"SN",col:"#0e6b5e",desc:"Users, roles (especially admin) and groups across ServiceNow instances.",auth:"OAuth / basic + token",on:false,sample:30},
+{n:"Workday",cat:"HR",mono:"Wd",col:"#175cd3",desc:"HR source of truth — joiners, movers, leavers. A Workday termination can trigger one-click revoke-everything everywhere else.",auth:"Integration user / REST",on:false,sample:90},
+{n:"BambooHR / Rippling",cat:"HR",mono:"HR",col:"#0f766e",desc:"HRIS roster and employment status from BambooHR or Rippling — the leaver list that drives orphan checks.",auth:"API key",on:false,sample:88},
+{n:"Stripe / NetSuite",cat:"HR",mono:"$$",col:"#334155",desc:"Finance access — Stripe team members who can refund / pay out, NetSuite roles who can see payroll. Small lists, high impact.",auth:"Restricted API key",on:false,sample:12},
+{n:"1Password / Bitwarden",cat:"Security",mono:"1P",col:"#1d4ed8",desc:"Vault membership and admins in 1Password Business / Bitwarden — who can reach shared credentials.",auth:"Service account token",on:false,sample:48},
+{n:"CrowdStrike / SentinelOne",cat:"Security",mono:"CS",col:"#b42318",desc:"Endpoint console users and roles — who can isolate hosts, delete detections or push scripts.",auth:"API client",on:false,sample:14}
+];
+var connCat="all"; var pendingConn=null; var pendingAuth="";
+function renderConns(){
+ var g=document.getElementById("connGrid"); g.innerHTML="";
+ CONNECTORS.forEach(function(c,i){ if(connCat!=="all"&&c.cat!==connCat)return;
+  var d=document.createElement("div"); d.className="conn";
+  d.innerHTML='<div class="conn-top"><span class="mono" style="background:'+c.col+'">'+c.mono+'</span><span style="flex:1"><span class="conn-name">'+c.n+'</span><br><span class="conn-cat">'+c.cat+'</span></span><span class="status '+(c.on?"on":"off")+'"><i></i>'+(c.on?"Connected":"Not connected")+'</span></div><p>'+c.desc+'</p>'+(c.on?'<div class="conn-meta"><span>'+c.ids+' identities in queue</span><span>Synced '+c.sync+'</span><span>'+c.auth+'</span></div><div class="conn-actions"><button class="btn" data-sync="'+i+'">Sync now</button><button class="btn" data-disc="'+i+'">Disconnect</button></div>':'<div class="conn-meta"><span>Connects via '+c.auth+'</span><span>Read-only</span></div><div class="conn-actions"><button class="btn primary" data-conn="'+i+'">Connect</button></div>');
+  g.appendChild(d);});
+ var cust=document.createElement("div"); cust.className="conn custom";
+ cust.innerHTML='<div class="conn-top"><span class="mono" style="background:var(--ink)">+</span><span style="flex:1"><span class="conn-name">Any other system</span><br><span class="conn-cat">CSV · REST API · SCIM</span></span></div><p>No pre-built connector? Point it at a CSV export, a REST API, or a SCIM endpoint and map the columns once — it joins the same queue.</p><div class="conn-actions"><button class="btn" id="customBtn">Add a custom source</button></div>';
+ g.appendChild(cust);
+ var cc=CONNECTORS.filter(function(c){return c.on}).length;
+ document.getElementById("connCount").textContent=cc+" connected";
+ document.getElementById("connAvail").textContent=(CONNECTORS.length-cc)+" available";
+ document.getElementById("metaSystems").textContent=cc+" systems connected";
+ g.querySelectorAll("[data-conn]").forEach(function(b){b.addEventListener("click",function(){openConnect(CONNECTORS[+b.dataset.conn])})});
+ g.querySelectorAll("[data-sync]").forEach(function(b){b.addEventListener("click",function(){var c=CONNECTORS[+b.dataset.sync]; c.sync="just now"; toast(c.n+" synced — no changes to the queue"); renderConns();})});
+ g.querySelectorAll("[data-disc]").forEach(function(b){b.addEventListener("click",function(){var c=CONNECTORS[+b.dataset.disc]; c.on=false; toast(c.n+" disconnected — its identities stay in this review as historical evidence"); renderConns();})});
+ var cb=document.getElementById("customBtn"); if(cb)cb.addEventListener("click",openCustom);
+}
+function openConnect(c){ pendingConn=c; pendingAuth=c.auth;
+ var opts=[["OAuth sign-in","Fastest — approve read-only access in the provider, no keys to store."],["API token","Paste a read-only token from the provider's admin console."],["SCIM / CSV import","Scheduled provisioning feed or a recurring CSV export drop."]];
+ document.getElementById("connSheet").innerHTML='<h3>Connect '+c.n+'</h3><p style="color:var(--muted);margin:0">'+c.cat+' · Sync is read-only for the review; grant / revoke from the employee view uses a separate, admin-approved write scope so one-click actions actually deprovision in '+c.n+'.</p><div class="authopts">'+opts.map(function(o,i){return '<button class="authopt'+(i===0?" sel":"")+'" data-auth="'+o[0]+'"><b>'+o[0]+'</b><span>'+o[1]+'</span></button>'}).join("")+'</div><div class="field"><label for="orgInput">Organisation / workspace / tenant</label><input id="orgInput" type="text" placeholder="e.g. acme — your '+c.n+' org slug or tenant domain"></div><p style="font-size:13px;color:var(--muted)">Scopes requested: <b style="color:var(--ink)">read users, read roles/groups, read MFA status, read last-login</b>. Nothing else.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="doConnect">Connect &amp; sync</button><button class="btn" id="cancelConnect">Cancel</button></div><p style="font-size:12.5px;color:var(--muted);margin:12px 0 0">Demo: connecting simulates the first sync in this tab only — no real credentials are requested or sent anywhere.</p>';
+ document.getElementById("connModal").classList.add("open");
+ document.querySelectorAll(".authopt").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".authopt").forEach(function(x){x.classList.remove("sel")}); b.classList.add("sel"); pendingAuth=b.dataset.auth;})});
+ document.getElementById("cancelConnect").addEventListener("click",function(){document.getElementById("connModal").classList.remove("open")});
+ document.getElementById("doConnect").addEventListener("click",function(){ c.on=true; c.auth=pendingAuth; c.ids=c.sample; c.sync="just now"; document.getElementById("connModal").classList.remove("open"); renderConns(); toast(c.n+" connected — "+c.sample+" identities synced into the review pool"); });
+}
+function openCustom(){ pendingConn=null;
+ document.getElementById("connSheet").innerHTML='<h3>Add a custom source</h3><p style="color:var(--muted);margin:0">For the long tail — the HRIS, the legacy VPN, the tool only IT knows about.</p><div class="field"><label for="custName">Source name</label><input id="custName" type="text" placeholder="e.g. Legacy VPN, HRIS, Door access"></div><div class="field"><label for="custType">How it connects</label><select id="custType"><option>CSV export (upload or scheduled drop)</option><option>REST API (read-only token)</option><option>SCIM 2.0 endpoint</option><option>LDAP / Active Directory bind</option></select></div><div class="field"><label>Map its columns to the shared schema</label><p style="font-size:13px;color:var(--muted);margin:0">email → identity · role/groups → privilege · mfa_enabled → MFA · last_login → dormancy · manager_email → orphan check. Saved once, reused every quarter.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="doCustom">Add source</button><button class="btn" id="cancelCustom">Cancel</button></div>';
+ document.getElementById("connModal").classList.add("open");
+ document.getElementById("cancelCustom").addEventListener("click",function(){document.getElementById("connModal").classList.remove("open")});
+ document.getElementById("doCustom").addEventListener("click",function(){ var nm=document.getElementById("custName").value.trim()||"Custom source"; var tp=document.getElementById("custType").value; CONNECTORS.push({n:nm,cat:"SaaS",mono:nm.slice(0,2).toUpperCase(),col:"#475569",desc:"Custom source connected via "+tp.toLowerCase()+", mapped to the shared identity schema.",auth:tp,on:true,ids:0,sync:"awaiting first file",sample:0}); document.getElementById("connModal").classList.remove("open"); connCat="all"; document.querySelectorAll("[data-cat]").forEach(function(x){x.classList.toggle("active",x.dataset.cat==="all")}); renderConns(); toast(nm+" added — drop its first export to populate the queue"); });
+}
+document.querySelectorAll("[data-cat]").forEach(function(c){c.addEventListener("click",function(){document.querySelectorAll("[data-cat]").forEach(function(x){x.classList.remove("active")}); c.classList.add("active"); connCat=c.dataset.cat; renderConns();})});
+document.getElementById("connModal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
+/* ---------- Employee 360 + one-click grant / revoke ---------- */
+/* Entitlements are built from ALL 36 connectors and ALL 28 queue identities,
+   so grant / per-app revoke / revoke-everything work for every person and system. */
+function entDefaultRole(c){var specific={"GitHub":"Developer","GitLab":"Developer","Bitbucket":"Developer","AWS IAM":"Developer","Google Cloud (GCP)":"Viewer","Microsoft Azure":"Viewer","Slack":"Member","Notion":"Member","Zoom":"Licensed","Salesforce":"Standard user","ServiceNow":"ITIL user","Atlassian":"Member","HubSpot":"Member","Zendesk":"Agent","Dropbox / Box":"Member","1Password / Bitwarden":"Team member","Duo Security":"Enrolled user","Okta":"User","Google Workspace":"User","Microsoft Entra ID":"User","Auth0":"User","Ping Identity":"User","OneLogin":"User"}; if(specific[c.n])return specific[c.n]; if(c.cat==="MDM")return "Managed device user"; if(c.cat==="HR")return "Employee record"; if(c.cat==="Security")return "Console user"; if(c.cat==="Cloud")return "Viewer"; if(c.cat==="Code")return "Developer"; return "User";}
+var ENT_POOL=CONNECTORS.map(function(c){return [c.n,entDefaultRole(c)];});
+function connIdx(name){for(var i=0;i<CONNECTORS.length;i++){if(CONNECTORS[i].n===name)return i;} return -1;}
+function hashStr(s){var h=0; for(var i=0;i<s.length;i++){h=((h*31)+s.charCodeAt(i))>>>0;} return h;}
+var PLAUSIBLE=["Okta","Google Workspace","Microsoft Entra ID","GitHub","GitLab","AWS IAM","Google Cloud (GCP)","Microsoft Azure","Slack","Salesforce","Atlassian","Zoom","Notion","Dropbox / Box","HubSpot","Zendesk","ServiceNow","1Password / Bitwarden","Duo Security"];
+function buildApps(u){
+ var set={}; var primary=connIdx(u.s); if(primary>-1)set[primary]=true;
+ var h=hashStr(u.e);
+ var pool=PLAUSIBLE.map(function(nm){return connIdx(nm);}).filter(function(ix){return ix>-1&&ix!==primary;});
+ pool.sort(function(a,b){return ((h^(a*2654435761))%997)-((h^(b*2654435761))%997);});
+ var extra=3+(h%4); /* 3–6 extra systems on top of the primary one */
+ for(var k=0;k<extra&&k<pool.length;k++){set[pool[k]]=true;}
+ /* Admins also hold the vault / IdP admin surface; orphaned contractors hold less */
+ if(u.admin){var vault=connIdx("1Password / Bitwarden"); if(vault>-1)set[vault]=true;}
+ return Object.keys(set).map(function(x){return +x;}).sort(function(a,b){return a-b;});
+}
+var EMPLOYEES=USERS.map(function(u){return {n:u.n,e:u.e,sys:u.s,role:u.r,dept:u.r+" · via "+u.s+(u.orphan?" · Manager left — orphaned":"")+(u.e.indexOf("@contractor")>-1?" · Contractor":""),apps:buildApps(u)};});
+/* Populate the Grant menu from all 36 connectors */
+(function(){var gs=document.getElementById("grantSelect"); gs.innerHTML=CONNECTORS.map(function(c,i){return '<option value="'+i+'">'+c.n+' — '+c.cat+'</option>';}).join("");})();
+var empState={}; EMPLOYEES.forEach(function(p){empState[p.e]=p.apps.slice();});
+var selEmp=0; var actionLog=[];
+function logAct(t){actionLog.unshift(t); var ul=document.getElementById("actionLog"); ul.innerHTML=actionLog.map(function(x){return "<li>"+x+"</li>"}).join("");}
+function renderEmpList(){var q=(document.getElementById("empSearch").value||"").toLowerCase(); var el=document.getElementById("empList"); el.innerHTML=""; var shown=0; EMPLOYEES.forEach(function(p,i){ if(q&&(p.n+" "+p.e+" "+p.sys+" "+p.role).toLowerCase().indexOf(q)===-1)return; shown++; var b=document.createElement("button"); b.className="emp-btn"+(i===selEmp?" active":""); b.innerHTML="<b>"+p.n+"</b><span>"+p.e+" · "+empState[p.e].length+" systems</span>"; b.addEventListener("click",function(){selEmp=i; renderEmp();}); el.appendChild(b);}); if(!shown){el.innerHTML='<div class="empty">No employee matches that search.</div>';} var ec=document.getElementById("empCount"); if(ec)ec.textContent=shown+" of "+EMPLOYEES.length+" employees"+(q?" match":" — scroll for all");}
+function renderEmp(){renderEmpList(); var p=EMPLOYEES[selEmp]; document.getElementById("empName").textContent=p.n; document.getElementById("empMeta").textContent=p.e+" · "+p.dept; var apps=empState[p.e]; document.getElementById("empSummary").textContent=apps.length?("Has access to "+apps.length+" systems. Revoking removes the account / assignment in that system; granting provisions a standard account — both are one click here, no separate console-hopping."):"Has no active access — everything has been revoked. Use Grant on the left to provision a new app."; var list=document.getElementById("entList"); list.innerHTML=""; if(!apps.length){list.innerHTML='<div class="empty">No active entitlements.</div>';} apps.slice().forEach(function(ai){var a=ENT_POOL[ai]; var role=(a[0]===p.sys)?p.role:a[1]; var cat=CONNECTORS[ai]?CONNECTORS[ai].cat:""; var row=document.createElement("div"); row.className="ent-row"; row.innerHTML='<span><b>'+a[0]+'</b> <span class="pill2 on">Active</span><br><span style="font-size:12.5px;color:var(--muted)">Role: '+role+(cat?' · '+cat:'')+'</span></span><button class="btn small danger-outline">Revoke</button>'; row.querySelector("button").addEventListener("click",function(){var ix=empState[p.e].indexOf(ai); if(ix>-1)empState[p.e].splice(ix,1); logAct("Revoked "+a[0]+" for "+p.n+" — just now"); toast("Revoked — "+a[0]+" · "+p.n); renderEmp();}); list.appendChild(row);}); document.getElementById("revokeAllBtn").disabled=!apps.length; document.getElementById("revokeAllBtn").style.opacity=apps.length?1:.5;}
+document.getElementById("empSearch").addEventListener("input",renderEmpList);
+document.getElementById("grantBtn").addEventListener("click",function(){var idx=+document.getElementById("grantSelect").value; var p=EMPLOYEES[selEmp]; if(isNaN(idx)||!CONNECTORS[idx])return; var label=CONNECTORS[idx].n; if(empState[p.e].indexOf(idx)>-1){toast(p.n+" already has "+label); return;} empState[p.e].push(idx); empState[p.e].sort(function(a,b){return a-b;}); logAct("Granted "+label+" to "+p.n+" — just now"); toast("Granted — "+label+" · "+p.n); renderEmp();});
+document.getElementById("revokeAllBtn").addEventListener("click",function(){var p=EMPLOYEES[selEmp]; var n=empState[p.e].length; if(!n)return; empState[p.e]=[]; logAct("REVOKED EVERYTHING ("+n+" systems) for "+p.n+" — offboarding / kill-switch — just now"); toast("All access revoked — "+p.n+" ("+n+" systems)"); renderEmp();});
+/* ---------- Unified MDM ---------- */
+var DEVICES=[
+{d:"MacBook Pro 14\" — MBP-Priya",o:"Priya Nair",m:"Jamf Pro",os:"macOS 15",c:"Compliant · Encrypted",ok:true,seen:"8 min ago",st:"Active"},
+{d:"MacBook Air — MBA-Marcus",o:"Marcus Webb",m:"Jamf Pro",os:"macOS 14",c:"Compliant · Encrypted",ok:true,seen:"22 min ago",st:"Active"},
+{d:"Dell Latitude 5540",o:"Ivy Zhang",m:"Microsoft Intune",os:"Windows 11",c:"Compliant · Encrypted",ok:true,seen:"1 hr ago",st:"Active"},
+{d:"iPhone 15 — Sam (contractor)",o:"Sam Whitaker",m:"Kandji",os:"iOS 18",c:"Jailbreak check failed",ok:false,seen:"19 days ago",st:"Active"},
+{d:"ThinkPad X1 Carbon",o:"Tom Ellery",m:"JumpCloud",os:"Windows 11",c:"OS out of date",ok:false,seen:"34 days ago",st:"Active"},
+{d:"iPad Air — Warehouse 2",o:"Shared / Ops",m:"Mosyle",os:"iPadOS 18",c:"Compliant",ok:true,seen:"3 hrs ago",st:"Active"},
+{d:"Surface Laptop 5",o:"Grace Liu",m:"Workspace ONE",os:"Windows 11",c:"Compliant · Encrypted",ok:true,seen:"Yesterday",st:"Active"},
+{d:"Galaxy Tab A9 — Kiosk",o:"Shared / Retail",m:"Hexnode",os:"Android 14",c:"Compliant",ok:true,seen:"2 hrs ago",st:"Active"}
+];
+var mdmFilter="all";
+function renderDevices(){var tb=document.getElementById("devBody"); tb.innerHTML=""; var shown=0; DEVICES.forEach(function(v,i){ if(mdmFilter!=="all"&&v.m!==mdmFilter)return; shown++; var tr=document.createElement("tr"); tr.innerHTML='<td><b>'+v.d+'</b><br><span style="font-size:12px;color:var(--muted)">Status: '+v.st+'</span></td><td>'+v.o+'</td><td><span class="src">'+v.m+'</span></td><td>'+v.os+'</td><td><span class="flag '+(v.ok?"ok":"red")+'">'+v.c+'</span></td><td style="white-space:nowrap">'+v.seen+'</td><td><span style="display:flex;gap:5px;flex-wrap:wrap"><button class="btn small" data-da="Lock" data-di="'+i+'">Lock</button><button class="btn small danger-outline" data-da="Wipe" data-di="'+i+'">Wipe</button><button class="btn small" data-da="Retire" data-di="'+i+'">Retire</button></span></td>'; tb.appendChild(tr);}); document.getElementById("devEmpty").hidden=shown>0; document.getElementById("devCount").textContent=DEVICES.length+" devices"; document.getElementById("devRisk").textContent=DEVICES.filter(function(v){return !v.ok&&v.st==="Active"}).length+" need attention"; tb.querySelectorAll("[data-da]").forEach(function(b){b.addEventListener("click",function(){var v=DEVICES[+b.dataset.di]; var act=b.dataset.da; v.st=act==="Lock"?"Locked":act==="Wipe"?"Wipe queued":"Retired"; if(act!=="Lock")v.ok=true; toast(act+" sent via "+v.m+" — "+v.d); renderDevices();});});}
+document.querySelectorAll("[data-mdm]").forEach(function(c){c.addEventListener("click",function(){document.querySelectorAll("[data-mdm]").forEach(function(x){x.classList.remove("active")}); c.classList.add("active"); mdmFilter=c.dataset.mdm; renderDevices();});});
+renderEmp(); renderDevices();
+renderConns();
+render();
+</script>
+<script src="/static/backend.js"></script>
+</body>
+</html>

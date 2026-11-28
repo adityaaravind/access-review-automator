@@ -1,0 +1,29 @@
+name,email,primary_system,role,last_login_days_ago,mfa_enabled,is_admin,orphaned,manager_email,source
+Priya Nair,priya.nair@acme.co,Google Workspace,Finance Lead,2,true,false,false,,demo
+Marcus Webb,marcus.webb@acme.co,GitHub,Org Owner,1,true,true,false,,demo
+Sofia Reyes,sofia.reyes@acme.co,AWS IAM,AdministratorAccess,4,true,true,false,,demo
+Tom Ellery,tom.ellery@contractor,GitHub,Outside collaborator,147,false,false,true,,demo
+Aisha Khan,aisha.khan@acme.co,Google Workspace,Support Lead,6,true,false,false,,demo
+Ben Okafor,ben.okafor@acme.co,AWS IAM,PowerUserAccess,112,false,true,false,,demo
+Lena Fischer,lena.fischer@acme.co,GitHub,Maintainer,9,true,false,false,,demo
+Diego Alvarez,diego.alvarez@acme.co,Google Workspace,Super Admin,31,true,true,false,,demo
+Grace Liu,grace.liu@acme.co,AWS IAM,ReadOnlyAccess,203,true,false,false,,demo
+Omar Haddad,omar.haddad@acme.co,GitHub,Admin — billing,98,false,true,false,,demo
+Nina Petrova,nina.petrova@acme.co,Google Workspace,HR Admin,12,true,true,false,,demo
+Sam Whitaker,sam.whitaker@contractor,AWS IAM,AdministratorAccess,176,false,true,true,,demo
+Katie Doyle,katie.doyle@acme.co,GitHub,Developer,3,true,false,false,,demo
+Raj Menon,raj.menon@acme.co,Google Workspace,IT Admin,5,true,true,false,,demo
+Elena Rossi,elena.rossi@acme.co,AWS IAM,Developer,44,true,false,false,,demo
+Jonas Berg,jonas.berg@acme.co,GitHub,Developer,121,true,false,false,,demo
+Fatima Noor,fatima.noor@acme.co,Google Workspace,User,260,false,false,true,,demo
+Chris Novak,chris.novak@acme.co,AWS IAM,SecurityAudit,18,true,false,false,,demo
+Hannah Kim,hannah.kim@acme.co,GitHub,Org Owner,7,true,true,false,,demo
+Victor Chen,victor.chen@acme.co,Google Workspace,User,95,true,false,false,,demo
+Maya Singh,maya.singh@acme.co,AWS IAM,Developer,14,true,false,false,,demo
+Paul Girard,paul.girard@contractor,GitHub,Outside collaborator,189,false,false,true,,demo
+Ivy Zhang,ivy.zhang@acme.co,Google Workspace,Admin — Groups,22,false,true,false,,demo
+Noah Brooks,noah.brooks@acme.co,AWS IAM,AdministratorAccess,67,true,true,false,,demo
+Tara Murphy,tara.murphy@acme.co,GitHub,Developer,11,true,false,false,,demo
+Alexei Volkov,alexei.volkov@acme.co,Google Workspace,User,134,true,false,true,,demo
+June Park,june.park@acme.co,AWS IAM,ReadOnlyAccess,8,true,false,false,,demo
+Owen Hart,owen.hart@acme.co,GitHub,Developer,52,false,false,false,,demo

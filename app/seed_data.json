@@ -1,0 +1,734 @@
+{
+  "users": [
+    {
+      "n": "Priya Nair",
+      "e": "priya.nair@acme.co",
+      "s": "Google Workspace",
+      "r": "Finance Lead",
+      "d": 2,
+      "mfa": true,
+      "admin": false,
+      "orphan": false
+    },
+    {
+      "n": "Marcus Webb",
+      "e": "marcus.webb@acme.co",
+      "s": "GitHub",
+      "r": "Org Owner",
+      "d": 1,
+      "mfa": true,
+      "admin": true,
+      "orphan": false
+    },
+    {
+      "n": "Sofia Reyes",
+      "e": "sofia.reyes@acme.co",
+      "s": "AWS IAM",
+      "r": "AdministratorAccess",
+      "d": 4,
+      "mfa": true,
+      "admin": true,
+      "orphan": false
+    },
+    {
+      "n": "Tom Ellery",
+      "e": "tom.ellery@contractor",
+      "s": "GitHub",
+      "r": "Outside collaborator",
+      "d": 147,
+      "mfa": false,
+      "admin": false,
+      "orphan": true
+    },
+    {
+      "n": "Aisha Khan",
+      "e": "aisha.khan@acme.co",
+      "s": "Google Workspace",
+      "r": "Support Lead",
+      "d": 6,
+      "mfa": true,
+      "admin": false,
+      "orphan": false
+    },
+    {
+      "n": "Ben Okafor",
+      "e": "ben.okafor@acme.co",
+      "s": "AWS IAM",
+      "r": "PowerUserAccess",
+      "d": 112,
+      "mfa": false,
+      "admin": true,
+      "orphan": false
+    },
+    {
+      "n": "Lena Fischer",
+      "e": "lena.fischer@acme.co",
+      "s": "GitHub",
+      "r": "Maintainer",
+      "d": 9,
+      "mfa": true,
+      "admin": false,
+      "orphan": false
+    },
+    {
+      "n": "Diego Alvarez",
+      "e": "diego.alvarez@acme.co",
+      "s": "Google Workspace",
+      "r": "Super Admin",
+      "d": 31,
+      "mfa": true,
+      "admin": true,
+      "orphan": false
+    },
+    {
+      "n": "Grace Liu",
+      "e": "grace.liu@acme.co",
+      "s": "AWS IAM",
+      "r": "ReadOnlyAccess",
+      "d": 203,
+      "mfa": true,
+      "admin": false,
+      "orphan": false
+    },
+    {
+      "n": "Omar Haddad",
+      "e": "omar.haddad@acme.co",
+      "s": "GitHub",
+      "r": "Admin — billing",
+      "d": 98,
+      "mfa": false,
+      "admin": true,
+      "orphan": false
+    },
+    {
+      "n": "Nina Petrova",
+      "e": "nina.petrova@acme.co",
+      "s": "Google Workspace",
+      "r": "HR Admin",
+      "d": 12,
+      "mfa": true,
+      "admin": true,
+      "orphan": false
+    },
+    {
+      "n": "Sam Whitaker",
+      "e": "sam.whitaker@contractor",
+      "s": "AWS IAM",
+      "r": "AdministratorAccess",
+      "d": 176,
+      "mfa": false,
+      "admin": true,
+      "orphan": true
+    },
+    {
+      "n": "Katie Doyle",
+      "e": "katie.doyle@acme.co",
+      "s": "GitHub",
+      "r": "Developer",
+      "d": 3,
+      "mfa": true,
+      "admin": false,
+      "orphan": false
+    },
+    {
+      "n": "Raj Menon",
+      "e": "raj.menon@acme.co",
+      "s": "Google Workspace",
+      "r": "IT Admin",
+      "d": 5,
+      "mfa": true,
+      "admin": true,
+      "orphan": false
+    },
+    {
+      "n": "Elena Rossi",
+      "e": "elena.rossi@acme.co",
+      "s": "AWS IAM",
+      "r": "Developer",
+      "d": 44,
+      "mfa": true,
+      "admin": false,
+      "orphan": false
+    },
+    {
+      "n": "Jonas Berg",
+      "e": "jonas.berg@acme.co",
+      "s": "GitHub",
+      "r": "Developer",
+      "d": 121,
+      "mfa": true,
+      "admin": false,
+      "orphan": false
+    },
+    {
+      "n": "Fatima Noor",
+      "e": "fatima.noor@acme.co",
+      "s": "Google Workspace",
+      "r": "User",
+      "d": 260,
+      "mfa": false,
+      "admin": false,
+      "orphan": true
+    },
+    {
+      "n": "Chris Novak",
+      "e": "chris.novak@acme.co",
+      "s": "AWS IAM",
+      "r": "SecurityAudit",
+      "d": 18,
+      "mfa": true,
+      "admin": false,
+      "orphan": false
+    },
+    {
+      "n": "Hannah Kim",
+      "e": "hannah.kim@acme.co",
+      "s": "GitHub",
+      "r": "Org Owner",
+      "d": 7,
+      "mfa": true,
+      "admin": true,
+      "orphan": false
+    },
+    {
+      "n": "Victor Chen",
+      "e": "victor.chen@acme.co",
+      "s": "Google Workspace",
+      "r": "User",
+      "d": 95,
+      "mfa": true,
+      "admin": false,
+      "orphan": false
+    },
+    {
+      "n": "Maya Singh",
+      "e": "maya.singh@acme.co",
+      "s": "AWS IAM",
+      "r": "Developer",
+      "d": 14,
+      "mfa": true,
+      "admin": false,
+      "orphan": false
+    },
+    {
+      "n": "Paul Girard",
+      "e": "paul.girard@contractor",
+      "s": "GitHub",
+      "r": "Outside collaborator",
+      "d": 189,
+      "mfa": false,
+      "admin": false,
+      "orphan": true
+    },
+    {
+      "n": "Ivy Zhang",
+      "e": "ivy.zhang@acme.co",
+      "s": "Google Workspace",
+      "r": "Admin — Groups",
+      "d": 22,
+      "mfa": false,
+      "admin": true,
+      "orphan": false
+    },
+    {
+      "n": "Noah Brooks",
+      "e": "noah.brooks@acme.co",
+      "s": "AWS IAM",
+      "r": "AdministratorAccess",
+      "d": 67,
+      "mfa": true,
+      "admin": true,
+      "orphan": false
+    },
+    {
+      "n": "Tara Murphy",
+      "e": "tara.murphy@acme.co",
+      "s": "GitHub",
+      "r": "Developer",
+      "d": 11,
+      "mfa": true,
+      "admin": false,
+      "orphan": false
+    },
+    {
+      "n": "Alexei Volkov",
+      "e": "alexei.volkov@acme.co",
+      "s": "Google Workspace",
+      "r": "User",
+      "d": 134,
+      "mfa": true,
+      "admin": false,
+      "orphan": true
+    },
+    {
+      "n": "June Park",
+      "e": "june.park@acme.co",
+      "s": "AWS IAM",
+      "r": "ReadOnlyAccess",
+      "d": 8,
+      "mfa": true,
+      "admin": false,
+      "orphan": false
+    },
+    {
+      "n": "Owen Hart",
+      "e": "owen.hart@acme.co",
+      "s": "GitHub",
+      "r": "Developer",
+      "d": 52,
+      "mfa": false,
+      "admin": false,
+      "orphan": false
+    }
+  ],
+  "connectors": [
+    {
+      "n": "GitHub",
+      "cat": "Code",
+      "mono": "GH",
+      "col": "#24292f",
+      "desc": "Org members, outside collaborators, owners and billing admins.",
+      "auth": "OAuth app",
+      "on": true,
+      "ids": 10,
+      "sync": "12 min ago",
+      "sample": 64
+    },
+    {
+      "n": "AWS IAM",
+      "cat": "Cloud",
+      "mono": "AWS",
+      "col": "#b45309",
+      "desc": "IAM users, policies like AdministratorAccess, console and key activity.",
+      "auth": "Cross-account role",
+      "on": true,
+      "ids": 9,
+      "sync": "12 min ago",
+      "sample": 41
+    },
+    {
+      "n": "Google Workspace",
+      "cat": "Identity",
+      "mono": "GW",
+      "col": "#175cd3",
+      "desc": "Users, super admins, group admins and 2-step verification status.",
+      "auth": "OAuth · domain-wide delegation",
+      "on": true,
+      "ids": 9,
+      "sync": "12 min ago",
+      "sample": 58
+    },
+    {
+      "n": "Okta",
+      "cat": "Identity",
+      "mono": "Ok",
+      "col": "#0e6b5e",
+      "desc": "SSO source of truth — every app assignment, factor enrolment and deprovisioned user. One-click suspend / deprovision from the employee view.",
+      "auth": "OAuth 2.0 / API token",
+      "on": false,
+      "sample": 86
+    },
+    {
+      "n": "Microsoft Entra ID",
+      "cat": "Identity",
+      "mono": "En",
+      "col": "#175cd3",
+      "desc": "Entra / Azure AD users, directory roles, Conditional Access and MFA registration via Microsoft Graph. Covers Microsoft 365 too.",
+      "auth": "OAuth 2.0 · Graph API",
+      "on": false,
+      "sample": 74
+    },
+    {
+      "n": "Auth0",
+      "cat": "Identity",
+      "mono": "A0",
+      "col": "#c2410c",
+      "desc": "Customer and workforce Auth0 tenants — users, connections, roles and blocked accounts.",
+      "auth": "Management API token",
+      "on": false,
+      "sample": 31
+    },
+    {
+      "n": "Ping Identity",
+      "cat": "Identity",
+      "mono": "Pi",
+      "col": "#7c2d12",
+      "desc": "PingFederate / PingOne users, groups and federation partners.",
+      "auth": "OAuth 2.0 / API token",
+      "on": false,
+      "sample": 28
+    },
+    {
+      "n": "OneLogin",
+      "cat": "Identity",
+      "mono": "1L",
+      "col": "#b42318",
+      "desc": "Users, roles and app assignments from OneLogin directories.",
+      "auth": "OAuth 2.0 / API token",
+      "on": false,
+      "sample": 47
+    },
+    {
+      "n": "Duo Security",
+      "cat": "Security",
+      "mono": "Du",
+      "col": "#0e6b5e",
+      "desc": "MFA enrolment, bypass codes and phones — who is actually protected, not just who has an account.",
+      "auth": "Admin API key",
+      "on": false,
+      "sample": 69
+    },
+    {
+      "n": "Microsoft Azure",
+      "cat": "Cloud",
+      "mono": "Az",
+      "col": "#0369a1",
+      "desc": "Azure RBAC assignments per subscription — Owner and Contributor are the flags that matter.",
+      "auth": "Service principal · Graph",
+      "on": false,
+      "sample": 39
+    },
+    {
+      "n": "Google Cloud (GCP)",
+      "cat": "Cloud",
+      "mono": "GCP",
+      "col": "#175cd3",
+      "desc": "IAM policy bindings per project — who holds Owner, Editor or custom roles.",
+      "auth": "Service account key",
+      "on": false,
+      "sample": 45
+    },
+    {
+      "n": "Cloudflare",
+      "cat": "Cloud",
+      "mono": "Cf",
+      "col": "#b45309",
+      "desc": "Account members, API tokens and Zero Trust / Access policies.",
+      "auth": "API token",
+      "on": false,
+      "sample": 22
+    },
+    {
+      "n": "Datadog",
+      "cat": "Cloud",
+      "mono": "Dd",
+      "col": "#4c1d95",
+      "desc": "Users, roles and API / app keys — observability admins can see production data.",
+      "auth": "API + app keys",
+      "on": false,
+      "sample": 24
+    },
+    {
+      "n": "GitLab",
+      "cat": "Code",
+      "mono": "GL",
+      "col": "#c2410c",
+      "desc": "Group members, owners and deploy-key owners across self-managed or SaaS GitLab.",
+      "auth": "OAuth / personal access token",
+      "on": false,
+      "sample": 33
+    },
+    {
+      "n": "Bitbucket",
+      "cat": "Code",
+      "mono": "Bb",
+      "col": "#1d4ed8",
+      "desc": "Workspace members, user groups and repository admins in Bitbucket Cloud.",
+      "auth": "OAuth / app password",
+      "on": false,
+      "sample": 19
+    },
+    {
+      "n": "JumpCloud",
+      "cat": "MDM",
+      "mono": "JC",
+      "col": "#6d28d9",
+      "desc": "Directory + device management in one: users, device bindings and who still has access on a departed employee's laptop. Feeds the unified MDM console.",
+      "auth": "API key",
+      "on": false,
+      "sample": 52
+    },
+    {
+      "n": "Jamf Pro",
+      "cat": "MDM",
+      "mono": "Jf",
+      "col": "#334155",
+      "desc": "Apple device fleet — managed users, local accounts and FileVault / admin rights per Mac. Feeds the unified MDM console.",
+      "auth": "API token",
+      "on": false,
+      "sample": 38
+    },
+    {
+      "n": "Kandji",
+      "cat": "MDM",
+      "mono": "Ka",
+      "col": "#0f766e",
+      "desc": "Apple MDM users and device assignments, matched back to identity records. Feeds the unified MDM console.",
+      "auth": "API token",
+      "on": false,
+      "sample": 29
+    },
+    {
+      "n": "Microsoft Intune",
+      "cat": "MDM",
+      "mono": "In",
+      "col": "#0369a1",
+      "desc": "Windows, iOS and Android devices via Endpoint Manager — compliance, encryption and assigned user. Feeds the unified MDM console.",
+      "auth": "Graph API · OAuth",
+      "on": false,
+      "sample": 44
+    },
+    {
+      "n": "Mosyle",
+      "cat": "MDM",
+      "mono": "Mo",
+      "col": "#475569",
+      "desc": "Apple MDM for schools and SMBs — devices, users and app assignments. Feeds the unified MDM console.",
+      "auth": "API token",
+      "on": false,
+      "sample": 21
+    },
+    {
+      "n": "Workspace ONE",
+      "cat": "MDM",
+      "mono": "W1",
+      "col": "#7c3aed",
+      "desc": "VMware Workspace ONE (Omnissa) — cross-platform fleet, compliance and profiles. Feeds the unified MDM console.",
+      "auth": "REST API token",
+      "on": false,
+      "sample": 26
+    },
+    {
+      "n": "Hexnode UEM",
+      "cat": "MDM",
+      "mono": "Hx",
+      "col": "#9a3412",
+      "desc": "Hexnode devices across Apple, Android and Windows in one inventory. Feeds the unified MDM console.",
+      "auth": "API key",
+      "on": false,
+      "sample": 17
+    },
+    {
+      "n": "Slack",
+      "cat": "SaaS",
+      "mono": "Sl",
+      "col": "#611f69",
+      "desc": "Workspace members, owners/admins and deactivated accounts that never got cleaned up.",
+      "auth": "OAuth 2.0",
+      "on": false,
+      "sample": 61
+    },
+    {
+      "n": "Salesforce",
+      "cat": "SaaS",
+      "mono": "SF",
+      "col": "#0369a1",
+      "desc": "Profiles and permission sets — System Administrator is the flag that matters.",
+      "auth": "Connected app (OAuth)",
+      "on": false,
+      "sample": 27
+    },
+    {
+      "n": "Atlassian",
+      "cat": "SaaS",
+      "mono": "At",
+      "col": "#1d4ed8",
+      "desc": "Jira and Confluence site admins and product access across an Atlassian org.",
+      "auth": "API token",
+      "on": false,
+      "sample": 36
+    },
+    {
+      "n": "Zoom",
+      "cat": "SaaS",
+      "mono": "Zm",
+      "col": "#175cd3",
+      "desc": "Users, admins and licensed seats — plus who can record and share externally.",
+      "auth": "Server-to-server OAuth",
+      "on": false,
+      "sample": 55
+    },
+    {
+      "n": "Notion",
+      "cat": "SaaS",
+      "mono": "No",
+      "col": "#24292f",
+      "desc": "Workspace members, guests and workspace owners — guests are the usual blind spot.",
+      "auth": "Integration token",
+      "on": false,
+      "sample": 42
+    },
+    {
+      "n": "Dropbox / Box",
+      "cat": "SaaS",
+      "mono": "Db",
+      "col": "#175cd3",
+      "desc": "Team members, admins and externally shared folders from Dropbox Business and Box.",
+      "auth": "OAuth 2.0",
+      "on": false,
+      "sample": 25
+    },
+    {
+      "n": "HubSpot",
+      "cat": "SaaS",
+      "mono": "Hs",
+      "col": "#c2410c",
+      "desc": "Users, super admins and portal access — CRM admins can export the whole customer list.",
+      "auth": "Private app token",
+      "on": false,
+      "sample": 20
+    },
+    {
+      "n": "Zendesk",
+      "cat": "SaaS",
+      "mono": "Zd",
+      "col": "#334155",
+      "desc": "Agents, admins and end-users with ticket access to customer data.",
+      "auth": "API token",
+      "on": false,
+      "sample": 23
+    },
+    {
+      "n": "ServiceNow",
+      "cat": "SaaS",
+      "mono": "SN",
+      "col": "#0e6b5e",
+      "desc": "Users, roles (especially admin) and groups across ServiceNow instances.",
+      "auth": "OAuth / basic + token",
+      "on": false,
+      "sample": 30
+    },
+    {
+      "n": "Workday",
+      "cat": "HR",
+      "mono": "Wd",
+      "col": "#175cd3",
+      "desc": "HR source of truth — joiners, movers, leavers. A Workday termination can trigger one-click revoke-everything everywhere else.",
+      "auth": "Integration user / REST",
+      "on": false,
+      "sample": 90
+    },
+    {
+      "n": "BambooHR / Rippling",
+      "cat": "HR",
+      "mono": "HR",
+      "col": "#0f766e",
+      "desc": "HRIS roster and employment status from BambooHR or Rippling — the leaver list that drives orphan checks.",
+      "auth": "API key",
+      "on": false,
+      "sample": 88
+    },
+    {
+      "n": "Stripe / NetSuite",
+      "cat": "HR",
+      "mono": "$$",
+      "col": "#334155",
+      "desc": "Finance access — Stripe team members who can refund / pay out, NetSuite roles who can see payroll. Small lists, high impact.",
+      "auth": "Restricted API key",
+      "on": false,
+      "sample": 12
+    },
+    {
+      "n": "1Password / Bitwarden",
+      "cat": "Security",
+      "mono": "1P",
+      "col": "#1d4ed8",
+      "desc": "Vault membership and admins in 1Password Business / Bitwarden — who can reach shared credentials.",
+      "auth": "Service account token",
+      "on": false,
+      "sample": 48
+    },
+    {
+      "n": "CrowdStrike / SentinelOne",
+      "cat": "Security",
+      "mono": "CS",
+      "col": "#b42318",
+      "desc": "Endpoint console users and roles — who can isolate hosts, delete detections or push scripts.",
+      "auth": "API client",
+      "on": false,
+      "sample": 14
+    }
+  ],
+  "devices": [
+    {
+      "d": "MacBook Pro 14\" — MBP-Priya",
+      "o": "Priya Nair",
+      "m": "Jamf Pro",
+      "os": "macOS 15",
+      "c": "Compliant · Encrypted",
+      "ok": true,
+      "seen": "8 min ago",
+      "st": "Active"
+    },
+    {
+      "d": "MacBook Air — MBA-Marcus",
+      "o": "Marcus Webb",
+      "m": "Jamf Pro",
+      "os": "macOS 14",
+      "c": "Compliant · Encrypted",
+      "ok": true,
+      "seen": "22 min ago",
+      "st": "Active"
+    },
+    {
+      "d": "Dell Latitude 5540",
+      "o": "Ivy Zhang",
+      "m": "Microsoft Intune",
+      "os": "Windows 11",
+      "c": "Compliant · Encrypted",
+      "ok": true,
+      "seen": "1 hr ago",
+      "st": "Active"
+    },
+    {
+      "d": "iPhone 15 — Sam (contractor)",
+      "o": "Sam Whitaker",
+      "m": "Kandji",
+      "os": "iOS 18",
+      "c": "Jailbreak check failed",
+      "ok": false,
+      "seen": "19 days ago",
+      "st": "Active"
+    },
+    {
+      "d": "ThinkPad X1 Carbon",
+      "o": "Tom Ellery",
+      "m": "JumpCloud",
+      "os": "Windows 11",
+      "c": "OS out of date",
+      "ok": false,
+      "seen": "34 days ago",
+      "st": "Active"
+    },
+    {
+      "d": "iPad Air — Warehouse 2",
+      "o": "Shared / Ops",
+      "m": "Mosyle",
+      "os": "iPadOS 18",
+      "c": "Compliant",
+      "ok": true,
+      "seen": "3 hrs ago",
+      "st": "Active"
+    },
+    {
+      "d": "Surface Laptop 5",
+      "o": "Grace Liu",
+      "m": "Workspace ONE",
+      "os": "Windows 11",
+      "c": "Compliant · Encrypted",
+      "ok": true,
+      "seen": "Yesterday",
+      "st": "Active"
+    },
+    {
+      "d": "Galaxy Tab A9 — Kiosk",
+      "o": "Shared / Retail",
+      "m": "Hexnode",
+      "os": "Android 14",
+      "c": "Compliant",
+      "ok": true,
+      "seen": "2 hrs ago",
+      "st": "Active"
+    }
+  ]
+}
